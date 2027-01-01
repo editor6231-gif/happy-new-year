@@ -446,6 +446,7 @@ export function Scene3Wishes({
   const closeTimerRef = useRef<number | null>(null);
   const keyHoldingRef = useRef<WishKey | null>(null);
   const activeIdRef = useRef<WishKey | null>(null);
+  const isReleasingRef = useRef<boolean>(false);
   const mountedRef = useRef<boolean>(true);
 
   const [activeId, setActiveId] = useState<WishKey | null>(null);
@@ -486,7 +487,8 @@ export function Scene3Wishes({
   }, [clearCloseTimer]);
 
   const releaseCard = useCallback(() => {
-    if (!mountedRef.current || !activeIdRef.current) return;
+    if (!mountedRef.current || !activeIdRef.current || isReleasingRef.current) return;
+    isReleasingRef.current = true;
     triggerHaptic(8);
     setIsOpen(false);
     keyHoldingRef.current = null;
@@ -496,12 +498,13 @@ export function Scene3Wishes({
       () => {
         if (!mountedRef.current) return;
         activeIdRef.current = null;
+        isReleasingRef.current = false;
         setActiveId(null);
         setOriginRect(null);
         setTargetRect(null);
         closeTimerRef.current = null;
       },
-      prefersReduced ? 220 : 540,
+      prefersReduced ? 220 : 480,
     );
   }, [clearCloseTimer, prefersReduced]);
 
@@ -569,6 +572,7 @@ export function Scene3Wishes({
         rotate: 0,
       });
       activeIdRef.current = spec.id;
+      isReleasingRef.current = false;
       setActiveId(spec.id);
       setIsOpen(true);
     },

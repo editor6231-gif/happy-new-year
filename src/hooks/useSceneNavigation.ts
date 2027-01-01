@@ -76,6 +76,16 @@ export function useSceneNavigation(): UseSceneNavigationReturn {
 
     const first = SCENES[0];
     safeReplaceUrlToRoot({ sceneIndex: first.index, sceneId: first.id });
+
+    // Strip any stray hash added externally without navigating away from the current scene
+    const handleHashChange = () => {
+      if (window.location.hash) {
+        const active = SCENES[currentIndexRef.current] ?? first;
+        safeReplaceUrlToRoot({ sceneIndex: active.index, sceneId: active.id });
+      }
+    };
+    window.addEventListener('hashchange', handleHashChange);
+    return () => window.removeEventListener('hashchange', handleHashChange);
   }, []);
 
   // Reset cleanly back to Scene 1 (01 / 06) — used on bfcache restore (pageshow)

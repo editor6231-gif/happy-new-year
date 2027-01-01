@@ -394,7 +394,7 @@ export function GiftEnvelopeExperience({
                         ? { opacity: 1, y: 42, scale: 0.97, rotate: 0 }
                         : { opacity: 0, y: 112, scale: 0.9, rotate: -4 }
                 }
-                exit={{ opacity: 0, y: 96, scale: 0.88 }}
+                exit={{ opacity: 0, y: 96, scale: 0.88, pointerEvents: 'none' }}
                 transition={
                   beat === 'opening'
                     ? {
