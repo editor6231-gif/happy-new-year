@@ -23,7 +23,8 @@ body,
 }
 
 button,
-a {
+a,
+[role='button'] {
   font-family: inherit;
   color: inherit;
   -webkit-tap-highlight-color: transparent;

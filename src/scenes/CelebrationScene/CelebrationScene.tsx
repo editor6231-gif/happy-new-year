@@ -744,12 +744,6 @@ export function CelebrationScene({
           >
             <p className={styles.s6ClosedTitle}>See you in 2027.</p>
             <p className={styles.s6ClosedHelper}>You can close this tab now.</p>
-            <p
-              className={styles.s6ClosedHelper}
-              style={{ marginTop: '10px', opacity: 0.44, fontSize: '0.78rem' }}
-            >
-              Screenshot bhej dena ki kaisa laga.
-            </p>
           </motion.main>
         )}
       </AnimatePresence>

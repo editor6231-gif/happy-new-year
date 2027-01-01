@@ -9,16 +9,16 @@ export const EASE_SCENE = [0.25, 0.85, 0.25, 1] as const;
 
 export const SPRING_TACTILE = {
   type: 'spring' as const,
-  stiffness: 260,
-  damping: 24,
+  stiffness: 280,
+  damping: 30,
   mass: 0.9,
 };
 
 export const SPRING_BOX = {
   type: 'spring' as const,
-  stiffness: 210,
-  damping: 18,
-  mass: 1.1,
+  stiffness: 240,
+  damping: 26,
+  mass: 1.0,
 };
 
 /**

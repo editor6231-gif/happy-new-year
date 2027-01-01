@@ -14,9 +14,9 @@ import '../../styles/liquidGlass.css';
 
 const JELLY_SPRING = {
   type: 'spring' as const,
-  stiffness: 380,
-  damping: 18,
-  mass: 0.7,
+  stiffness: 340,
+  damping: 28,
+  mass: 0.8,
 };
 
 /**
@@ -187,8 +187,7 @@ export function LiquidGlassButton({
         prefersReduced || disabled
           ? undefined
           : {
-              scaleX: 1.04,
-              scaleY: 0.94,
+              scale: 0.97,
               transition: JELLY_SPRING,
             }
       }
@@ -196,15 +195,9 @@ export function LiquidGlassButton({
         duration: prefersReduced ? 0.25 : duration,
         delay: prefersReduced ? 0 : delay,
         ease: EASE_INK,
-        scaleX: JELLY_SPRING,
-        scaleY: JELLY_SPRING,
+        scale: JELLY_SPRING,
       }}
     >
-      {/* Gentle living idle specular drift on primary pearl button */}
-      {isPearl && !prefersReduced && active && (
-        <span className="lg-idle-sheen" aria-hidden="true" />
-      )}
-
       {/* Arrival & touch-reactive diagonal curved liquid highlight sweep */}
       {!prefersReduced && active && (
         <motion.span

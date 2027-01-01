@@ -138,43 +138,6 @@
   will-change: transform, opacity;
 }
 
-/* Gentle living idle sheen drifting across pearl button once every ~6.4s */
-.lg-idle-sheen {
-  position: absolute;
-  inset: -4px;
-  z-index: 1;
-  pointer-events: none;
-  background: linear-gradient(
-    115deg,
-    rgba(255, 255, 255, 0) 26%,
-    rgba(255, 255, 255, 0.34) 50%,
-    rgba(222, 211, 248, 0.16) 58%,
-    rgba(255, 255, 255, 0) 76%
-  );
-  transform: translate3d(-135%, 0, 0);
-  animation: lgIdleDrift 6.4s cubic-bezier(0.22, 1, 0.36, 1) 1.6s infinite;
-  will-change: transform;
-}
-
-@keyframes lgIdleDrift {
-  0%,
-  72% {
-    transform: translate3d(-135%, 0, 0);
-    opacity: 0;
-  }
-  78% {
-    opacity: 1;
-  }
-  96% {
-    transform: translate3d(135%, 0, 0);
-    opacity: 0.9;
-  }
-  100% {
-    transform: translate3d(135%, 0, 0);
-    opacity: 0;
-  }
-}
-
 /* Touch-coordinate radial droplet bloom right where finger presses (--lg-x, --lg-y) */
 .lg-droplet {
   position: absolute;
@@ -191,7 +154,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .lg-idle-sheen,
   .lg-sheen,
   .lg-droplet {
     display: none !important;

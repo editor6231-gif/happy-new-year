@@ -116,18 +116,6 @@
 
 .s1WelcomeFloat {
   display: inline-block;
-  will-change: transform;
-  animation: s1CalmFloat 6.6s ease-in-out 3.2s infinite;
-}
-
-@keyframes s1CalmFloat {
-  0%,
-  100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-2.5px);
-  }
 }
 
 .s1WelcomeText {

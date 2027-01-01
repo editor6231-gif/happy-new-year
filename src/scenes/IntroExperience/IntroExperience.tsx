@@ -47,7 +47,6 @@ export function IntroExperience({
   const fontsReady = useFontsReady(prefersReduced, 160);
   const [replayKey, setReplayKey] = useState<number>(0);
   const [skipDodged, setSkipDodged] = useState<boolean>(false);
-  const [skipDodgeRun, setSkipDodgeRun] = useState<number>(0);
   const [yearTapCount, setYearTapCount] = useState<number>(0);
 
   // Press 'R' on keyboard to replay the active scene sequence from frame 0
@@ -81,12 +80,11 @@ export function IntroExperience({
     setReplayKey((k) => k + 1);
   }, []);
 
-  // Scene 1 Easter egg: 1st tap on "Skip intro" dodges playfully; 2nd tap lets her skip
+  // Scene 1 Easter egg: 1st tap on "Skip intro" shows playful toast calmly; 2nd tap skips
   const handleSkipIntro = useCallback(() => {
     if (isTransitioning) return;
     if (!skipDodged) {
       setSkipDodged(true);
-      setSkipDodgeRun((n) => n + 1);
       onToast?.('Itni mehnat se banaya hai, skip nahi chalega.');
       return;
     }
@@ -230,24 +228,14 @@ export function IntroExperience({
                   className={styles.s12SkipLink}
                   onClick={handleSkipIntro}
                   disabled={isTransitioning}
-                  initial={{ opacity: 0, x: 0 }}
-                  animate={
-                    skipDodgeRun > 0 && !prefersReduced
-                      ? { opacity: 1, x: [0, 18, -8, 0] }
-                      : { opacity: 1, x: 0 }
-                  }
-                  transition={
-                    skipDodgeRun > 0 && !prefersReduced
-                      ? {
-                          x: { duration: 0.44, times: [0, 0.36, 0.72, 1], ease: EASE_INK },
-                          opacity: { duration: 0.2 },
-                        }
-                      : {
-                          duration: prefersReduced ? 0.25 : 0.48,
-                          delay: prefersReduced ? 0 : 3.01,
-                          ease: 'easeOut',
-                        }
-                  }
+                  whileTap={prefersReduced ? undefined : { scale: 0.96 }}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{
+                    duration: prefersReduced ? 0.25 : 0.48,
+                    delay: prefersReduced ? 0 : 3.01,
+                    ease: 'easeOut',
+                  }}
                 >
                   Skip intro
                 </motion.button>

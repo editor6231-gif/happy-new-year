@@ -505,11 +505,46 @@ export function Scene3Wishes({
     );
   }, [clearCloseTimer, prefersReduced]);
 
+  // Attach native non-passive touch/selection/drag guards directly on each card element
+  // so Android Chrome Touch-to-Search & iOS Safari long-press callouts cannot hijack holds.
+  useEffect(() => {
+    const prevent = (e: Event) => {
+      e.preventDefault();
+    };
+
+    const attached: HTMLButtonElement[] = [];
+    for (const spec of WISH_SPECS) {
+      const node = slotRefs.current[spec.id];
+      if (!node) continue;
+      node.addEventListener('touchstart', prevent, { passive: false });
+      node.addEventListener('contextmenu', prevent, { passive: false });
+      node.addEventListener('selectstart', prevent, { passive: false });
+      node.addEventListener('dragstart', prevent, { passive: false });
+      attached.push(node);
+    }
+
+    return () => {
+      for (const node of attached) {
+        node.removeEventListener('touchstart', prevent);
+        node.removeEventListener('contextmenu', prevent);
+        node.removeEventListener('selectstart', prevent);
+        node.removeEventListener('dragstart', prevent);
+      }
+    };
+  }, [entranceNonce]);
+
   const startHoldCard = useCallback(
     (spec: WishSpec) => {
-      if (activeId) return;
+      if (activeIdRef.current) return;
       const el = slotRefs.current[spec.id];
       if (!el) return;
+
+      // Clear any accidental lingering text selection on press start
+      try {
+        window.getSelection?.()?.removeAllRanges?.();
+      } catch {
+        // ignore
+      }
 
       clearCloseTimer();
       triggerHaptic(12);
@@ -537,24 +572,34 @@ export function Scene3Wishes({
       setActiveId(spec.id);
       setIsOpen(true);
     },
-    [activeId, clearCloseTimer, onRevealCard],
+    [clearCloseTimer, onRevealCard],
   );
 
-  // Global release safety listeners so releasing anywhere never leaves a card stuck open
+  // Global release safety listeners (pointer/touch/blur/visibilitychange/Escape)
+  // so an OS notification or gesture can never leave a card stuck open
   useEffect(() => {
     if (!activeId || !isOpen) return;
     const onGlobalUp = () => releaseCard();
+    const onVisibilityChange = () => {
+      if (document.hidden) releaseCard();
+    };
     const onKeyEsc = (e: KeyboardEvent) => {
       if (e.key === 'Escape') releaseCard();
     };
     window.addEventListener('pointerup', onGlobalUp);
     window.addEventListener('pointercancel', onGlobalUp);
+    window.addEventListener('touchend', onGlobalUp);
+    window.addEventListener('touchcancel', onGlobalUp);
     window.addEventListener('blur', onGlobalUp);
+    document.addEventListener('visibilitychange', onVisibilityChange);
     window.addEventListener('keydown', onKeyEsc);
     return () => {
       window.removeEventListener('pointerup', onGlobalUp);
       window.removeEventListener('pointercancel', onGlobalUp);
+      window.removeEventListener('touchend', onGlobalUp);
+      window.removeEventListener('touchcancel', onGlobalUp);
       window.removeEventListener('blur', onGlobalUp);
+      document.removeEventListener('visibilitychange', onVisibilityChange);
       window.removeEventListener('keydown', onKeyEsc);
     };
   }, [activeId, isOpen, releaseCard]);
@@ -829,7 +874,7 @@ export function Scene3Wishes({
                       }
                 }
                 transition={{
-                  duration: prefersReduced ? 0.2 : isOpen ? 0.52 : 0.46,
+                  duration: prefersReduced ? 0.2 : isOpen ? 0.5 : 0.44,
                   ease: EASE_INK,
                 }}
               >
@@ -880,7 +925,7 @@ export function Scene3Wishes({
                     initial={{ rotateY: 0 }}
                     animate={{ rotateY: isOpen ? 180 : 0 }}
                     transition={{
-                      duration: isOpen ? 0.58 : 0.48,
+                      duration: isOpen ? 0.5 : 0.44,
                       ease: EASE_INK,
                     }}
                   >
