@@ -1,0 +1,173 @@
+/* Shared Motion Primitives: EditorialMaskRise, GlassShimmerButton, SceneTopChrome */
+
+.maskClip {
+  display: inline-block;
+  overflow: hidden;
+  padding: 0.16em 0.18em 0.2em;
+  margin: -0.16em -0.18em -0.2em;
+}
+
+.maskInner {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+/* ============================================================
+   Liquid Glass Shimmer Button (matte #F8F6FC + subtle specular sheen)
+   ZERO CSS transition: transform so Framer Motion whileTap never fights it!
+   ============================================================ */
+.shimmerBtn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  min-width: 158px;
+  padding: 12px 28px;
+  border-radius: 16px;
+  border: 0;
+  background-color: #f8f6fc;
+  color: #17152b;
+  font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: -0.006em;
+  box-shadow:
+    0 12px 30px rgba(6, 4, 18, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  overflow: hidden;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.shimmerBtn:disabled {
+  opacity: 0.65;
+  cursor: default;
+}
+
+.shimmerBtn:focus-visible {
+  outline: 2px solid #bba8f4;
+  outline-offset: 4px;
+}
+
+.shimmerLabel {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.shimmerSweep {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    rgba(255, 255, 255, 0) 20%,
+    rgba(255, 255, 255, 0.7) 50%,
+    rgba(255, 255, 255, 0) 80%
+  );
+  transform: translateX(-120%);
+  will-change: transform, opacity;
+}
+
+/* ============================================================
+   Unified Plain-Text Top Chrome (zero pills, zero borders, 24px padding)
+   ============================================================ */
+.topBar {
+  position: relative;
+  z-index: 40;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 44px;
+  flex-shrink: 0;
+}
+
+.topBarRightOnly {
+  justify-content: flex-end;
+}
+
+.backBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 6px 10px 6px 0;
+  background: transparent;
+  border: 0;
+  color: rgba(248, 246, 252, 0.72);
+  font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 0.9rem;
+  font-weight: 400;
+  letter-spacing: -0.005em;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 180ms ease;
+}
+
+.backBtn:hover:not(:disabled),
+.backBtn:active:not(:disabled) {
+  color: #f8f6fc;
+}
+
+.backBtn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.backBtn:focus-visible {
+  outline: 2px solid #bba8f4;
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+.counterBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  min-height: 44px;
+  padding: 6px 0 6px 12px;
+  background: transparent;
+  border: 0;
+  color: rgba(248, 246, 252, 0.64);
+  font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 0.85rem;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  user-select: none;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 180ms ease;
+}
+
+.counterBtn:hover:not(:disabled),
+.counterBtn:active:not(:disabled) {
+  color: #f8f6fc;
+}
+
+.counterBtn:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.counterBtn:focus-visible {
+  outline: 2px solid #bba8f4;
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shimmerSweep {
+    display: none;
+  }
+}

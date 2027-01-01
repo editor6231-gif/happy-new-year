@@ -1,0 +1,113 @@
+.gift-scene {
+  background-color: var(--color-midnight-navy);
+}
+
+.gift-navy-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 720ms var(--ease-editorial);
+}
+
+.gift-scene.is-envelope-mode .gift-navy-backdrop {
+  opacity: 1;
+}
+
+.navy-star {
+  position: absolute;
+  line-height: 1;
+  user-select: none;
+  pointer-events: none;
+  font-size: 11px;
+}
+
+.gift-stage-layout {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(10px, 2vh, 20px);
+}
+
+.gift-heading-group {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  position: relative;
+  z-index: 50;
+  margin-bottom: clamp(4px, 1.2vh, 14px);
+}
+
+.gift-eyebrow {
+  color: var(--color-icy-blue-soft);
+  transition: color 520ms var(--ease-editorial);
+}
+
+.gift-scene.is-envelope-mode .gift-eyebrow {
+  color: var(--color-lavender-soft);
+}
+
+.gift-title {
+  font-family: var(--font-display);
+  font-size: var(--text-display-lg);
+  font-weight: 400;
+  line-height: var(--leading-headline);
+  letter-spacing: var(--tracking-headline);
+  color: var(--color-ink-primary);
+}
+
+.gift-title em {
+  font-style: italic;
+  font-weight: 300;
+}
+
+.gift-centerpiece {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: clamp(270px, 44vh, 390px);
+}
+
+.gift-action-row {
+  position: relative;
+  z-index: 32;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 48px;
+  transition: opacity 420ms var(--ease-editorial), transform 420ms var(--ease-editorial);
+}
+
+.gift-action-row.is-hidden-slot {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(8px);
+}
+
+@media (max-height: 700px) {
+  .gift-stage-layout {
+    gap: 8px;
+  }
+
+  .gift-heading-group {
+    margin-bottom: 0;
+  }
+
+  .gift-title {
+    font-size: clamp(1.55rem, 3vw, 2.1rem);
+  }
+
+  .gift-centerpiece {
+    min-height: 210px;
+  }
+}

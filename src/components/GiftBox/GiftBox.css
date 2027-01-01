@@ -1,0 +1,404 @@
+.gift-stage {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: clamp(228px, 46vw, 310px);
+  height: clamp(210px, 42vw, 278px);
+  perspective: 1100px;
+}
+
+.gift-click-target {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  cursor: pointer;
+  background: transparent;
+  padding-bottom: 18px;
+  border-radius: 20px;
+}
+
+.gift-floor-shadow {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  width: 82%;
+  height: 26px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(2, 4, 16, 0.62) 0%,
+    rgba(139, 114, 255, 0.16) 46%,
+    rgba(4, 7, 22, 0) 76%
+  );
+  transition: transform 650ms var(--ease-editorial), opacity 650ms var(--ease-editorial);
+}
+
+.gift-stage.is-opening .gift-floor-shadow {
+  transform: translateX(-50%) scale(1.12);
+  opacity: 0.72;
+}
+
+.gift-box-assembly {
+  position: relative;
+  width: 78%;
+  height: 62%;
+  transform-style: preserve-3d;
+  transition: transform 520ms var(--ease-editorial);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .gift-stage:not(.is-opening) .gift-click-target:hover .gift-box-assembly {
+    transform: translateY(-6px) scale(1.025);
+  }
+}
+
+.gift-stage:not(.is-opening) .gift-click-target:active .gift-box-assembly {
+  transform: scale(0.98);
+}
+
+/* Cool Icy-Blue & Lavender Light Glow Emerging When Lid Opens */
+.gift-inner-glow {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  top: -12px;
+  height: 82px;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(235, 246, 255, 0.94) 0%,
+    rgba(168, 212, 255, 0.62) 38%,
+    rgba(200, 184, 255, 0.28) 64%,
+    rgba(139, 114, 255, 0) 80%
+  );
+  opacity: 0;
+  transform: scale(0.6) translateY(16px);
+  pointer-events: none;
+  z-index: 6;
+  transition: opacity 550ms var(--ease-editorial) 240ms, transform 750ms var(--ease-editorial) 200ms;
+}
+
+.gift-stage.is-opening .gift-inner-glow {
+  opacity: 1;
+  transform: scale(1.38) translateY(-18px);
+}
+
+/* Box Body — Frosted Satin Twilight-Violet with Specular Glass Edge */
+.gift-body {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 10px 10px 16px 16px;
+  background:
+    linear-gradient(110deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0) 34%),
+    linear-gradient(170deg, rgba(139, 114, 255, 0.62) 0%, rgba(88, 72, 178, 0.72) 48%, rgba(56, 48, 128, 0.82) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow:
+    inset 0 12px 20px rgba(25, 18, 66, 0.34),
+    inset 0 -8px 14px rgba(10, 12, 38, 0.38),
+    inset 1px 0 0 rgba(255, 255, 255, 0.36),
+    inset -1px 0 0 rgba(200, 184, 255, 0.2),
+    0 24px 48px rgba(4, 7, 22, 0.48);
+  overflow: hidden;
+  z-index: 5;
+}
+
+/* Subtle Frosted Micro-Sheen */
+.gift-body::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(135deg, rgba(255, 157, 182, 0.16) 0%, transparent 46%),
+    radial-gradient(rgba(255, 255, 255, 0.08) 0.7px, transparent 0);
+  background-size: 100% 100%, 10px 10px;
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+/* Inner Cavity Lip */
+.gift-cavity {
+  position: absolute;
+  left: 3%;
+  right: 3%;
+  top: -12px;
+  height: 28px;
+  border-radius: 50% / 100%;
+  background: radial-gradient(ellipse at center, #141838 0%, #2b2762 66%, #6e63ba 100%);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  opacity: 0;
+  z-index: 2;
+  transition: opacity 320ms ease 180ms;
+}
+
+.gift-stage.is-opening .gift-cavity {
+  opacity: 1;
+}
+
+/* Satin Icy-Blue / Pearl Silver Vertical Ribbon on Body */
+.gift-ribbon-v {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 19%;
+  transform: translateX(-50%);
+  background: linear-gradient(
+    90deg,
+    #7ba8d6 0%,
+    #b7e0ff 22%,
+    #f5faff 50%,
+    #b4d4ff 78%,
+    #7a99c9 100%
+  );
+  box-shadow:
+    0 0 14px rgba(139, 212, 255, 0.26),
+    inset 0 8px 12px rgba(24, 34, 78, 0.22);
+  transition: transform 520ms var(--ease-editorial), opacity 420ms ease 180ms;
+}
+
+.gift-stage.is-opening .gift-ribbon-v {
+  transform: translateX(-50%) scaleY(1.04);
+  opacity: 0.72;
+}
+
+/* Lid Assembly */
+.gift-lid-wrap {
+  position: absolute;
+  left: -5%;
+  right: -5%;
+  top: -18%;
+  height: 36%;
+  transform-origin: center top;
+  transform-style: preserve-3d;
+  z-index: 12;
+  transition:
+    transform 880ms cubic-bezier(0.22, 1, 0.36, 1) 180ms,
+    opacity 460ms ease 680ms;
+}
+
+.gift-stage.is-opening .gift-lid-wrap {
+  transform: translateY(-102px) translateX(26px) rotateZ(14deg) rotateX(62deg) scale(0.92);
+  opacity: 0;
+}
+
+.gift-lid {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 12px 12px 8px 8px;
+  background:
+    linear-gradient(120deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0) 36%),
+    linear-gradient(180deg, rgba(164, 142, 255, 0.8) 0%, rgba(120, 100, 224, 0.82) 55%, rgba(92, 74, 186, 0.88) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.54),
+    inset 0 -4px 8px rgba(16, 18, 52, 0.34),
+    0 12px 22px rgba(6, 9, 28, 0.42);
+  overflow: hidden;
+}
+
+.gift-lid-ribbon-v {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 17.4%;
+  transform: translateX(-50%);
+  background: linear-gradient(
+    90deg,
+    #86b4e0 0%,
+    #c6e6ff 24%,
+    #ffffff 50%,
+    #bdd6ff 76%,
+    #82a2d0 100%
+  );
+  box-shadow: 0 0 10px rgba(139, 212, 255, 0.25);
+}
+
+/* Sculpted Satin Pearl / Icy-Blue Bow */
+.gift-bow {
+  position: absolute;
+  left: 50%;
+  top: -32px;
+  width: 118px;
+  height: 54px;
+  transform: translateX(-50%) scale(var(--bow-scale, 1));
+  transform-origin: center bottom;
+  z-index: 16;
+  pointer-events: none;
+  transition:
+    transform 620ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 360ms ease 260ms;
+}
+
+.gift-stage.is-opening .gift-bow {
+  transform: translateX(-50%) translateY(-54px) scale(calc(var(--bow-scale, 1) * 1.16)) rotateZ(-8deg);
+  opacity: 0;
+}
+
+@media (max-width: 480px) {
+  .gift-bow {
+    --bow-scale: 0.82;
+    top: -36px;
+  }
+}
+
+.bow-loop {
+  position: absolute;
+  bottom: 8px;
+  width: 52px;
+  height: 36px;
+  border-radius: 52% 48% 12% 48%;
+  background: linear-gradient(155deg, #ffffff 0%, #c6e4ff 44%, #8d9de8 100%);
+  box-shadow:
+    inset 0 2px 4px rgba(255, 255, 255, 0.8),
+    inset -4px -5px 10px rgba(34, 46, 108, 0.28),
+    0 6px 14px rgba(6, 9, 28, 0.34);
+}
+
+.bow-loop--left {
+  left: 6px;
+  transform: rotate(-18deg);
+}
+
+.bow-loop--right {
+  right: 6px;
+  border-radius: 48% 52% 48% 12%;
+  transform: rotate(18deg) scaleX(-1);
+}
+
+.bow-tail {
+  position: absolute;
+  top: 28px;
+  width: 16px;
+  height: 44px;
+  background: linear-gradient(180deg, #e8f4ff 0%, #adcfff 62%, #869be0 100%);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 80%, 0 100%);
+  box-shadow: 0 4px 10px rgba(6, 9, 28, 0.28);
+}
+
+.bow-tail--left {
+  left: 34px;
+  transform: rotate(24deg);
+}
+
+.bow-tail--right {
+  right: 34px;
+  transform: rotate(-24deg);
+}
+
+.bow-knot {
+  position: absolute;
+  left: 50%;
+  bottom: 10px;
+  width: 24px;
+  height: 22px;
+  transform: translateX(-50%);
+  border-radius: 8px;
+  background: linear-gradient(160deg, #ffffff 0%, #c4dcff 56%, #889de0 100%);
+  box-shadow:
+    inset 0 2px 3px rgba(255, 255, 255, 0.82),
+    0 4px 10px rgba(6, 9, 28, 0.36);
+}
+
+/* Rising Envelope Teaser Peek Inside Box */
+.gift-envelope-peek {
+  position: absolute;
+  left: 50%;
+  bottom: 42%;
+  width: 68%;
+  height: 46%;
+  transform: translateX(-50%) translateY(20px) scale(0.9);
+  border-radius: 6px;
+  background: linear-gradient(180deg, #f8fbff 0%, #dde6ff 100%);
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  box-shadow: 0 10px 24px rgba(4, 7, 22, 0.38);
+  opacity: 0;
+  z-index: 4;
+  transition: transform 760ms cubic-bezier(0.22, 1, 0.36, 1) 280ms, opacity 320ms ease 260ms;
+  pointer-events: none;
+}
+
+.gift-envelope-peek::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: 18px;
+  height: 18px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ffd4e0 0%, #f089a8 58%, #b95374 100%);
+  box-shadow: 0 2px 6px rgba(10, 14, 34, 0.32);
+}
+
+.gift-stage.is-opening .gift-envelope-peek {
+  opacity: 1;
+  transform: translateX(-50%) translateY(-58px) scale(1.06);
+}
+
+/* Sparkle Burst Particles (Icy Blue & Coral-Pink) */
+.gift-burst-layer {
+  position: absolute;
+  left: 50%;
+  top: 38%;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  z-index: 20;
+}
+
+.gift-spark {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: #c9ebff;
+  clip-path: polygon(50% 0%, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0% 50%, 38% 38%);
+  opacity: 0;
+}
+
+.gift-spark:nth-child(2n) {
+  background: #d8cbff;
+}
+
+.gift-spark:nth-child(3n) {
+  background: #ffc0d2;
+}
+
+.gift-stage.is-opening .gift-spark {
+  animation: giftSparkBurst 860ms cubic-bezier(0.16, 1, 0.3, 1) 220ms forwards;
+}
+
+@keyframes giftSparkBurst {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.3) rotate(0deg);
+  }
+  25% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--gx), var(--gy)) scale(1.1) rotate(90deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gift-lid-wrap,
+  .gift-bow,
+  .gift-envelope-peek,
+  .gift-inner-glow,
+  .gift-floor-shadow {
+    transition: none;
+  }
+  .gift-stage.is-opening .gift-spark {
+    animation: none;
+  }
+}

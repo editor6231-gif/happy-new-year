@@ -1,0 +1,167 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--color-midnight-deep);
+  color: var(--color-ink-primary);
+  font-family: var(--font-body);
+  font-optical-sizing: auto;
+  letter-spacing: var(--tracking-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+button,
+a {
+  font-family: inherit;
+  color: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+button:focus-visible,
+a:focus-visible,
+[role='button']:focus-visible {
+  outline: 2px solid var(--color-icy-blue);
+  outline-offset: 3px;
+}
+
+.app-shell {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+  isolation: isolate;
+  background-color: #17152b;
+}
+
+/* Single Full-Viewport Scene Layout */
+.scene-shell {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: max(20px, env(safe-area-inset-top)) clamp(20px, 4.2vw, 56px) max(20px, env(safe-area-inset-bottom));
+  overflow: hidden;
+}
+
+.scene-content {
+  position: relative;
+  z-index: 20;
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.scene-footer {
+  position: relative;
+  z-index: 20;
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 8px;
+}
+
+.scene-footer--center {
+  justify-content: center;
+}
+
+.scene-footer-label {
+  font-family: var(--font-body);
+  font-size: var(--text-meta);
+  font-weight: 400;
+  letter-spacing: var(--tracking-meta);
+  color: var(--color-ink-muted);
+  transition: color 420ms var(--ease-editorial);
+}
+
+.scene-footer-label--light,
+.scene-footer-label--dark {
+  color: rgba(212, 220, 250, 0.62);
+}
+
+/* Understated Editorial Kicker (Sentence case, NO uppercase shouting) */
+.eyebrow {
+  font-family: var(--font-body);
+  font-size: var(--text-label);
+  font-weight: 500;
+  letter-spacing: var(--tracking-ui);
+  color: var(--color-ink-muted);
+}
+
+/* Reusable Liquid Glass Utilities (use selectively on focal surfaces & controls) */
+.glass-surface {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-card), var(--glass-highlight-inset);
+  backdrop-filter: var(--glass-blur-md);
+  -webkit-backdrop-filter: var(--glass-blur-md);
+}
+
+.glass-pill {
+  background: var(--glass-bg-pill);
+  border: 1px solid var(--glass-border-soft);
+  box-shadow: 0 8px 22px rgba(4, 7, 22, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  backdrop-filter: var(--glass-blur-sm);
+  -webkit-backdrop-filter: var(--glass-blur-sm);
+}
+
+/* Distinctive Architectural Numeral Treatment for 2027 (no heavy gradient fill or blur glow) */
+.editorial-year {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  font-weight: 300;
+  font-style: italic;
+  font-variant-numeric: oldstyle-nums proportional-nums;
+  letter-spacing: var(--tracking-year);
+  line-height: var(--leading-year);
+  color: var(--color-ink-primary);
+}
+
+/* Kept as clean understated alias */
+.liquid-year-text,
+.gold-metallic-text {
+  color: var(--color-ink-primary);
+}
+
+/* Visually hidden helper for screen readers */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

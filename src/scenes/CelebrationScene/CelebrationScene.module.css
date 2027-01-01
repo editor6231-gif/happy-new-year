@@ -1,0 +1,344 @@
+/* Strictly isolated CSS Module for Scene 6 (Finale / 06 / 06).
+ * Full-bleed midnight editorial canvas — zero boxes, zero pills, zero global resets.
+ */
+
+.s6Root {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background-color: transparent;
+  color: #f8f6fc;
+  overflow-x: clip;
+  overflow-y: hidden;
+  isolation: isolate;
+}
+
+/* Emergency scroll only for very short viewports (< ~620px height) */
+@media (max-height: 620px) {
+  .s6Root {
+    overflow-y: auto;
+  }
+}
+
+/* Full-viewport celebration canvas behind text */
+.s6Canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 3;
+  pointer-events: none;
+}
+
+/* ============================================================
+   Editorial Full-Screen Layout (~82–88% viewport fill, zero scroll)
+   ============================================================ */
+.s6Stage {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  max-width: 520px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding:
+    max(20px, env(safe-area-inset-top))
+    24px
+    max(24px, env(safe-area-inset-bottom));
+}
+
+/* ============================================================
+   Centered Main Editorial Block
+   ============================================================ */
+.s6MainBlock {
+  flex: 1 1 auto;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: clamp(8px, 2vh, 24px) 0;
+}
+
+.s6GratitudeGroup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: clamp(24px, 4.2vh, 38px);
+}
+
+/* Padded baseline mask so bold italic serif strokes never clip */
+.s6LineMask {
+  display: inline-block;
+  overflow: hidden;
+  padding: 0.16em 0.24em 0.2em;
+  margin: -0.16em -0.24em -0.2em;
+}
+
+.s6ThankYou {
+  display: inline-block;
+  font-family: 'Newsreader', Georgia, serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(2.85rem, 13.5vw, 4.4rem);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  color: #f8f6fc;
+  will-change: transform, opacity;
+}
+
+.s6FriendLine {
+  font-family: 'Newsreader', Georgia, serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(1.2rem, 5vw, 1.5rem);
+  line-height: 1.32;
+  letter-spacing: -0.01em;
+  color: rgba(248, 246, 252, 0.88);
+  max-width: 24ch;
+  text-wrap: balance;
+  margin-top: clamp(10px, 1.8vh, 16px);
+  padding: 0 0.12em;
+}
+
+.s6WishGroup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.s6OnceAgain {
+  font-family: 'Dancing Script', cursive;
+  font-weight: 600;
+  font-size: clamp(1.75rem, 7.6vw, 2.4rem);
+  line-height: 1.1;
+  color: #e99ab9;
+  padding: 0.18em 0.3em;
+  margin: -0.18em -0.3em 4px;
+  overflow: visible;
+}
+
+.s6WishStack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+/* Mandatory generous padded negative-margin wrapper so H, y, Y swashes never clip */
+.s6WishLine {
+  font-family: 'Dancing Script', cursive;
+  font-weight: 700;
+  font-size: clamp(3.15rem, 14vw, 4.65rem);
+  line-height: 1.04;
+  color: #f8f6fc;
+  padding: 0.28em 0.4em;
+  margin: -0.28em -0.4em;
+  overflow: visible;
+  white-space: nowrap;
+}
+
+/* Year Anchor: 2027 with whisper-thin radial pulse ring */
+.s6YearWrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: clamp(10px, 1.8vh, 18px);
+}
+
+.s6PulseRingHost {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.s6PulseRing {
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  border: 1px solid rgba(232, 224, 255, 0.72);
+  will-change: transform, opacity;
+}
+
+.s6YearDigits {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: baseline;
+  font-family: 'Newsreader', Georgia, serif;
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(3.6rem, 17vw, 5.4rem);
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  color: #f8f6fc;
+  text-shadow:
+    0 0 26px rgba(187, 168, 244, 0.24),
+    0 0 8px rgba(248, 246, 252, 0.12);
+}
+
+.s6DigitMask {
+  display: inline-block;
+  overflow: hidden;
+  padding: 0.18em 0.1em 0.2em 0.06em;
+  margin: -0.18em -0.1em -0.2em -0.06em;
+}
+
+.s6Digit {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+/* ============================================================
+   Bottom Action Area (uses shared GlassShimmerButton)
+   ============================================================ */
+.s6Footer {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+  padding-top: 8px;
+  padding-bottom: 4px;
+}
+
+.s6CloseLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  margin-top: 4px;
+  padding: 6px 18px;
+  background: transparent;
+  border: 0;
+  color: rgba(248, 246, 252, 0.6);
+  font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 0.875rem;
+  font-weight: 400;
+  letter-spacing: -0.003em;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: color 180ms ease;
+}
+
+.s6CloseLink:active {
+  color: rgba(248, 246, 252, 0.92);
+}
+
+.s6CloseLink:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.s6CloseLink:focus-visible {
+  outline: 2px solid #bba8f4;
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+/* ============================================================
+   Closed / Curtain-Down End State (static matte #17152B)
+   ============================================================ */
+.s6ClosedStage {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding:
+    max(32px, env(safe-area-inset-top))
+    28px
+    max(32px, env(safe-area-inset-bottom));
+}
+
+.s6ClosedTitle {
+  font-family: 'Newsreader', Georgia, serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.75rem, 7.6vw, 2rem);
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  color: #f8f6fc;
+  margin-bottom: 10px;
+}
+
+.s6ClosedHelper {
+  font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.5;
+  color: rgba(248, 246, 252, 0.55);
+}
+
+/* ============================================================
+   Shorter viewport cadence (e.g. 375x667)
+   ============================================================ */
+@media (max-height: 700px) {
+  .s6Stage {
+    padding:
+      max(14px, env(safe-area-inset-top))
+      20px
+      max(16px, env(safe-area-inset-bottom));
+  }
+
+  .s6MainBlock {
+    padding: 4px 0;
+  }
+
+  .s6GratitudeGroup {
+    margin-bottom: 20px;
+  }
+
+  .s6ThankYou {
+    font-size: clamp(2.45rem, 11.8vw, 3.4rem);
+  }
+
+  .s6FriendLine {
+    font-size: clamp(1.08rem, 4.4vw, 1.25rem);
+    margin-top: 8px;
+  }
+
+  .s6OnceAgain {
+    font-size: clamp(1.5rem, 6.6vw, 1.95rem);
+  }
+
+  .s6WishLine {
+    font-size: clamp(2.65rem, 12vw, 3.55rem);
+  }
+
+  .s6YearWrap {
+    margin-top: 8px;
+  }
+
+  .s6YearDigits {
+    font-size: clamp(3rem, 14vw, 4.1rem);
+  }
+
+  .s6Footer {
+    padding-top: 4px;
+    padding-bottom: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .s6Canvas {
+    display: none;
+  }
+}

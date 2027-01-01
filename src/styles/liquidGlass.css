@@ -1,0 +1,203 @@
+/* Strictly scoped Liquid Glass utilities (.lg- prefix ONLY — zero global resets).
+ * Universal frosted specular baseline works on Safari/iOS/Firefox/Chrome.
+ * SVG displacement refraction (.lg-refract-on) is progressively enabled on Chromium only.
+ */
+
+/* Primary Pearl Liquid-Glass Button Surface (dark #17152B text, high legibility) */
+.lg-pearl {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  min-width: 164px;
+  padding: 12px 30px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  background: linear-gradient(
+    155deg,
+    rgba(248, 246, 252, 0.88) 0%,
+    rgba(232, 226, 248, 0.76) 54%,
+    rgba(248, 246, 252, 0.82) 100%
+  );
+  color: #17152b;
+  font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: -0.006em;
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  backdrop-filter: blur(18px) saturate(150%);
+  box-shadow:
+    inset 0 1.2px 0.8px rgba(255, 255, 255, 0.88),
+    inset 1px 0 6px rgba(170, 184, 237, 0.3),
+    inset -1px -1px 6px rgba(233, 154, 185, 0.24),
+    inset 0 -2px 5px rgba(23, 21, 43, 0.14),
+    0 10px 28px rgba(12, 10, 26, 0.36),
+    0 1px 2px rgba(255, 255, 255, 0.22);
+  overflow: hidden;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Progressive Chromium-only SVG liquid refraction lens behind the button */
+.lg-refract-on.lg-pearl {
+  backdrop-filter: url(#lg-refract) blur(12px) saturate(155%);
+}
+
+.lg-pearl:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.lg-pearl:focus-visible {
+  outline: 2px solid #bba8f4;
+  outline-offset: 4px;
+}
+
+/* Dark Frosted Liquid-Glass Variant (secondary Close pill & Scene 3 discovery-dot cluster) */
+.lg-dark {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(
+    145deg,
+    rgba(248, 246, 252, 0.1) 0%,
+    rgba(187, 168, 244, 0.05) 100%
+  );
+  border: 1px solid rgba(248, 246, 252, 0.18);
+  -webkit-backdrop-filter: blur(16px) saturate(135%);
+  backdrop-filter: blur(16px) saturate(135%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.24),
+    inset 0 -1px 0 rgba(23, 21, 43, 0.32),
+    0 8px 22px rgba(10, 8, 22, 0.26);
+  overflow: hidden;
+}
+
+.lg-dark-btn {
+  min-height: 44px;
+  min-width: 112px;
+  padding: 9px 24px;
+  border-radius: 9999px;
+  color: rgba(248, 246, 252, 0.86);
+  font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: -0.004em;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.lg-dark-btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.lg-dark-btn:focus-visible {
+  outline: 2px solid #bba8f4;
+  outline-offset: 3px;
+}
+
+.lg-dots-pill {
+  padding: 7px 12px;
+  border-radius: 9999px;
+  gap: 8px;
+}
+
+/* Inner clip layer keeps liquid highlights crisp while text stays undistorted */
+.lg-label {
+  position: relative;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Subtle curved diagonal liquid highlight sweep (arrival + touch-reactive) */
+.lg-sheen {
+  position: absolute;
+  inset: -4px;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    rgba(255, 255, 255, 0) 15%,
+    rgba(255, 255, 255, 0.72) 48%,
+    rgba(222, 211, 248, 0.35) 56%,
+    rgba(255, 255, 255, 0) 82%
+  );
+  transform: translate3d(-120%, 0, 0);
+  will-change: transform, opacity;
+}
+
+/* Gentle living idle sheen drifting across pearl button once every ~6.4s */
+.lg-idle-sheen {
+  position: absolute;
+  inset: -4px;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    rgba(255, 255, 255, 0) 26%,
+    rgba(255, 255, 255, 0.34) 50%,
+    rgba(222, 211, 248, 0.16) 58%,
+    rgba(255, 255, 255, 0) 76%
+  );
+  transform: translate3d(-135%, 0, 0);
+  animation: lgIdleDrift 6.4s cubic-bezier(0.22, 1, 0.36, 1) 1.6s infinite;
+  will-change: transform;
+}
+
+@keyframes lgIdleDrift {
+  0%,
+  72% {
+    transform: translate3d(-135%, 0, 0);
+    opacity: 0;
+  }
+  78% {
+    opacity: 1;
+  }
+  96% {
+    transform: translate3d(135%, 0, 0);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate3d(135%, 0, 0);
+    opacity: 0;
+  }
+}
+
+/* Touch-coordinate radial droplet bloom right where finger presses (--lg-x, --lg-y) */
+.lg-droplet {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: radial-gradient(
+    circle 72px at var(--lg-x, 50%) var(--lg-y, 50%),
+    rgba(255, 255, 255, 0.65) 0%,
+    rgba(222, 211, 248, 0.28) 38%,
+    rgba(255, 255, 255, 0) 74%
+  );
+  will-change: opacity, transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lg-idle-sheen,
+  .lg-sheen,
+  .lg-droplet {
+    display: none !important;
+    animation: none !important;
+  }
+  .lg-refract-on.lg-pearl {
+    backdrop-filter: blur(18px) saturate(150%);
+  }
+}

@@ -1,0 +1,164 @@
+/* Subtle Frosted Pearl & Midnight Fabric Surface Utilities */
+.texture-cotton {
+  background: linear-gradient(155deg, rgba(247, 250, 255, 0.96) 0%, rgba(232, 238, 255, 0.92) 55%, rgba(240, 232, 252, 0.92) 100%);
+  background-image:
+    radial-gradient(rgba(139, 114, 255, 0.05) 0.7px, transparent 0),
+    radial-gradient(rgba(139, 212, 255, 0.05) 0.7px, transparent 0),
+    linear-gradient(155deg, rgba(247, 250, 255, 0.96) 0%, rgba(230, 237, 255, 0.92) 100%);
+  background-size: 20px 20px, 14px 14px, 100% 100%;
+  background-position: 0 0, 7px 6px, 0 0;
+}
+
+.texture-stationery {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(200, 184, 255, 0.08) 46%,
+    rgba(139, 212, 255, 0.07) 100%
+  );
+}
+
+.texture-navy-fabric {
+  background-color: #080d1e;
+  background-image:
+    radial-gradient(circle at 50% 46%, rgba(139, 114, 255, 0.24) 0%, rgba(139, 212, 255, 0.12) 28%, rgba(8, 13, 30, 0) 64%),
+    radial-gradient(circle at 24% 72%, rgba(255, 157, 182, 0.12) 0%, transparent 46%),
+    radial-gradient(ellipse at 50% 100%, rgba(28, 34, 68, 0.85) 0%, rgba(8, 13, 30, 0) 60%);
+}
+
+/* 3D Transform Helpers */
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Restrained Liquid Glass Animations */
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes sparkleTwinkle {
+  0%, 100% {
+    opacity: 0.32;
+    transform: scale(0.88) rotate(0deg);
+  }
+  50% {
+    opacity: 0.88;
+    transform: scale(1.08) rotate(10deg);
+  }
+}
+
+@keyframes liquidTextBreath {
+  0%, 100% {
+    opacity: 0.94;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes shimmerSweep {
+  0% {
+    transform: translateX(-150%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(250%) skewX(-18deg);
+  }
+}
+
+@keyframes sealGlowPulse {
+  0%, 100% {
+    box-shadow:
+      0 8px 20px rgba(4, 7, 22, 0.46),
+      0 0 0 0 rgba(255, 173, 196, 0.34),
+      inset 0 2px 5px rgba(255, 255, 255, 0.48),
+      inset 0 -4px 7px rgba(110, 42, 68, 0.46);
+  }
+  50% {
+    box-shadow:
+      0 10px 24px rgba(4, 7, 22, 0.46),
+      0 0 18px 4px rgba(200, 184, 255, 0.32),
+      inset 0 2px 5px rgba(255, 255, 255, 0.56),
+      inset 0 -4px 7px rgba(110, 42, 68, 0.46);
+  }
+}
+
+@keyframes buttonReadyPulse {
+  0%, 100% {
+    box-shadow:
+      var(--shadow-button-primary),
+      0 0 0 0 rgba(139, 212, 255, 0.36);
+  }
+  50% {
+    box-shadow:
+      var(--shadow-button-primary),
+      0 0 0 9px rgba(139, 212, 255, 0);
+  }
+}
+
+@keyframes starDrift {
+  0%, 100% {
+    opacity: 0.28;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 0.78;
+    transform: scale(1.06);
+  }
+}
+
+.anim-float {
+  animation: floatSlow 5.2s ease-in-out infinite;
+}
+
+.anim-sparkle {
+  animation: sparkleTwinkle 3.8s ease-in-out infinite;
+}
+
+.anim-sparkle-delay {
+  animation: sparkleTwinkle 4.4s ease-in-out 1.2s infinite;
+}
+
+.anim-gold-glow {
+  animation: liquidTextBreath 4.6s ease-in-out infinite;
+}
+
+.anim-seal-pulse {
+  animation: sealGlowPulse 2.8s ease-in-out infinite;
+}
+
+.anim-next-ready {
+  animation: buttonReadyPulse 2.4s ease-in-out infinite;
+}
+
+.anim-star-drift {
+  animation: starDrift 4.8s ease-in-out infinite;
+}
+
+/* Reduced-Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .anim-float,
+  .anim-sparkle,
+  .anim-sparkle-delay,
+  .anim-gold-glow,
+  .anim-seal-pulse,
+  .anim-next-ready,
+  .anim-star-drift {
+    animation: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
+}

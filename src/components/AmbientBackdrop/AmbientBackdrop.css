@@ -1,0 +1,124 @@
+.ambient-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(28, 36, 78, 0.78) 0%, transparent 58%),
+    linear-gradient(160deg, #090e1f 0%, #0e142d 52%, #0a0f22 100%);
+}
+
+.ambient-backdrop--soft {
+  opacity: 0.72;
+}
+
+.ambient-backdrop--wishes {
+  background:
+    radial-gradient(ellipse at 20% 10%, rgba(139, 114, 255, 0.24) 0%, transparent 52%),
+    radial-gradient(ellipse at 85% 90%, rgba(139, 212, 255, 0.16) 0%, transparent 50%),
+    linear-gradient(155deg, #0b1024 0%, #111633 50%, #090e1f 100%);
+}
+
+.ambient-backdrop--note {
+  background:
+    radial-gradient(ellipse at 72% 18%, rgba(255, 157, 182, 0.18) 0%, transparent 48%),
+    radial-gradient(ellipse at 24% 80%, rgba(139, 114, 255, 0.22) 0%, transparent 52%),
+    linear-gradient(160deg, #0a0f22 0%, #121836 52%, #090e1e 100%);
+}
+
+.ambient-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(68px);
+  will-change: transform;
+  opacity: 0.56;
+}
+
+.ambient-orb--violet {
+  width: clamp(280px, 42vw, 560px);
+  height: clamp(280px, 42vw, 560px);
+  top: -12%;
+  left: -8%;
+  background: radial-gradient(circle, rgba(139, 114, 255, 0.58) 0%, rgba(139, 114, 255, 0) 70%);
+  animation: orbDriftA 18s ease-in-out infinite alternate;
+}
+
+.ambient-orb--icy {
+  width: clamp(260px, 38vw, 500px);
+  height: clamp(260px, 38vw, 500px);
+  bottom: -14%;
+  right: -6%;
+  background: radial-gradient(circle, rgba(122, 204, 255, 0.44) 0%, rgba(122, 204, 255, 0) 70%);
+  animation: orbDriftB 21s ease-in-out infinite alternate;
+}
+
+.ambient-orb--coral {
+  width: clamp(200px, 30vw, 390px);
+  height: clamp(200px, 30vw, 390px);
+  top: 34%;
+  right: 12%;
+  opacity: 0.34;
+  background: radial-gradient(circle, rgba(255, 157, 182, 0.52) 0%, rgba(255, 157, 182, 0) 72%);
+  animation: orbDriftC 24s ease-in-out infinite alternate;
+}
+
+.ambient-orb--lavender {
+  width: clamp(190px, 28vw, 360px);
+  height: clamp(190px, 28vw, 360px);
+  bottom: 18%;
+  left: 10%;
+  opacity: 0.32;
+  background: radial-gradient(circle, rgba(200, 184, 255, 0.5) 0%, rgba(200, 184, 255, 0) 72%);
+  animation: orbDriftB 26s ease-in-out infinite alternate-reverse;
+}
+
+/* Subtle fine frosted sheen overlay so gradients feel velvety and avoid banding */
+.ambient-sheen {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.06) 0%, transparent 48%),
+    radial-gradient(rgba(255, 255, 255, 0.028) 0.75px, transparent 0);
+  background-size: 100% 100%, 28px 28px;
+}
+
+@keyframes orbDriftA {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(7%, 9%, 0) scale(1.08);
+  }
+}
+
+@keyframes orbDriftB {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(-8%, -7%, 0) scale(1.06);
+  }
+}
+
+@keyframes orbDriftC {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(-5%, 8%, 0) scale(0.95);
+  }
+}
+
+@media (max-width: 640px) {
+  .ambient-orb {
+    filter: blur(52px);
+    opacity: 0.48;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient-orb {
+    animation: none !important;
+  }
+}

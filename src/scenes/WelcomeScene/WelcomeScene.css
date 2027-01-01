@@ -1,0 +1,143 @@
+.welcome-scene {
+  background-color: var(--color-midnight-navy);
+}
+
+.welcome-bg-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.welcome-bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0.18;
+  filter: hue-rotate(198deg) saturate(0.7) brightness(0.66) contrast(1.06);
+  mix-blend-mode: screen;
+  transform: scale(1.04);
+}
+
+.welcome-bg-veil {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 26% 52%, rgba(16, 22, 48, 0.22) 0%, rgba(9, 14, 32, 0.62) 58%, rgba(7, 11, 24, 0.86) 100%);
+}
+
+/* Asymmetric Editorial Poster Composition (not dead-centered) */
+.welcome-editorial {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+  align-items: end;
+  gap: clamp(24px, 5vw, 64px);
+}
+
+.welcome-left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: clamp(14px, 2.2vh, 22px);
+}
+
+.welcome-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 13px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-body);
+  font-size: var(--text-meta);
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--color-icy-blue-soft);
+}
+
+.welcome-personal-greeting {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.35rem, 2.4vw, 1.75rem);
+  color: var(--color-coral-pink-soft);
+  line-height: 1.2;
+}
+
+.welcome-title {
+  font-family: var(--font-display);
+  font-size: var(--text-display-hero);
+  font-weight: 400;
+  line-height: var(--leading-display);
+  letter-spacing: var(--tracking-display);
+  color: var(--color-ink-primary);
+}
+
+.welcome-title em {
+  font-style: italic;
+  font-weight: 300;
+  color: rgba(232, 238, 255, 0.92);
+}
+
+.welcome-message {
+  font-family: var(--font-body);
+  font-size: var(--text-body-lg);
+  line-height: var(--leading-body);
+  color: var(--color-ink-secondary);
+  max-width: 38ch;
+}
+
+.welcome-cta {
+  padding-top: clamp(4px, 1.4vh, 10px);
+}
+
+.welcome-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+  gap: 10px;
+  padding-bottom: 6px;
+}
+
+.welcome-year {
+  font-size: var(--text-year-hero);
+  color: rgba(240, 245, 255, 0.92);
+}
+
+.welcome-year-rule {
+  width: 68px;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.24);
+}
+
+.welcome-year-note {
+  font-family: var(--font-body);
+  font-size: var(--text-meta);
+  font-weight: 400;
+  color: var(--color-ink-muted);
+}
+
+@media (max-width: 780px) {
+  .welcome-editorial {
+    grid-template-columns: 1fr;
+    align-items: flex-start;
+    gap: clamp(18px, 3vh, 28px);
+  }
+
+  .welcome-right {
+    order: -1;
+    align-items: flex-start;
+    text-align: left;
+    gap: 8px;
+    padding-bottom: 0;
+  }
+
+  .welcome-year-rule,
+  .welcome-year-note {
+    display: none;
+  }
+}

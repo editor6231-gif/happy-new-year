@@ -1,0 +1,124 @@
+.wishes-scene {
+  background-color: var(--color-midnight-navy);
+}
+
+.wishes-stack {
+  width: 100%;
+  max-width: 1000px;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(16px, 2.6vh, 26px);
+}
+
+/* Editorial Split Header: Left title + subtitle, right understated counter */
+.wishes-header-bar {
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.wishes-heading-group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 6px;
+}
+
+.wishes-eyebrow {
+  color: var(--color-icy-blue-soft);
+}
+
+.wishes-title {
+  font-family: var(--font-display);
+  font-size: var(--text-display-lg);
+  font-weight: 400;
+  line-height: var(--leading-headline);
+  letter-spacing: var(--tracking-headline);
+  color: var(--color-ink-primary);
+}
+
+.wishes-title em {
+  font-style: italic;
+  font-weight: 300;
+}
+
+.wishes-subtitle {
+  font-family: var(--font-body);
+  font-size: var(--text-body-md);
+  color: var(--color-ink-secondary);
+  max-width: 44ch;
+}
+
+.wishes-counter {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  background: var(--glass-bg-pill);
+  border: 1px solid var(--glass-border-soft);
+  color: rgba(226, 232, 255, 0.88);
+  font-family: var(--font-body);
+  font-size: var(--text-meta);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  box-shadow: 0 6px 18px rgba(4, 7, 22, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+  backdrop-filter: var(--glass-blur-sm);
+  -webkit-backdrop-filter: var(--glass-blur-sm);
+}
+
+.wishes-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(12px, 2vw, 22px);
+}
+
+.wishes-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+@media (max-width: 900px) {
+  .wishes-stack {
+    max-width: 540px;
+  }
+
+  .wishes-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+}
+
+@media (max-width: 640px) {
+  .wishes-header-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .wishes-subtitle {
+    display: none;
+  }
+
+  .wishes-grid {
+    gap: 11px;
+  }
+
+  .wishes-actions {
+    justify-content: stretch;
+    width: 100%;
+    gap: 10px;
+  }
+
+  .wishes-actions > button {
+    flex: 1 1 auto;
+  }
+}

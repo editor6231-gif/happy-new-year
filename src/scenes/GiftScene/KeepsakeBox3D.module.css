@@ -1,0 +1,439 @@
+/* True 6-sided CSS 3D Rigid Keepsake Box — zero overflow/filter/opacity flattening on preserve-3d ancestors */
+
+/* Subtle uncoated matte cardstock grain data-URI (blended per-face, never as ancestor filter) */
+.cameraRig {
+  --box-w: 176px;
+  --box-d: 176px;
+  --box-h: 108px;
+  --lid-w: calc(var(--box-w) + 8px);
+  --lid-d: calc(var(--box-d) + 8px);
+  --lid-h: 34px;
+  --band-w: 30px;
+
+  --hw: calc(var(--box-w) / 2);
+  --hd: calc(var(--box-d) / 2);
+  --hh: calc(var(--box-h) / 2);
+  --lhw: calc(var(--lid-w) / 2);
+  --lhd: calc(var(--lid-d) / 2);
+  --lhh: calc(var(--lid-h) / 2);
+
+  position: relative;
+  width: 280px;
+  height: 260px;
+  perspective: 1100px;
+  perspective-origin: 50% 42%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+
+.cameraRig:focus-visible {
+  outline: 2px solid rgba(198, 189, 240, 0.85);
+  outline-offset: 8px;
+  border-radius: 24px;
+}
+
+.cameraRig:disabled {
+  cursor: default;
+}
+
+/* Ground Contact Shadow — sits on its own flat layer outside preserve-3d boxPivot */
+.shadowPlane {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 218px;
+  height: 112px;
+  margin-left: -109px;
+  margin-top: 20px;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(4, 3, 14, 0.78) 0%,
+    rgba(10, 7, 26, 0.42) 42%,
+    rgba(10, 7, 26, 0) 74%
+  );
+  filter: blur(10px);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Soft inner cavity light bloom (separate layer outside boxPivot faces) */
+.cavityBloom {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 210px;
+  height: 180px;
+  margin-left: -105px;
+  margin-top: -120px;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(224, 218, 255, 0.56) 0%,
+    rgba(170, 184, 237, 0.28) 38%,
+    rgba(233, 154, 185, 0.16) 58%,
+    rgba(23, 21, 43, 0) 76%
+  );
+  filter: blur(22px);
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* 3D Box Pivot — NO overflow: hidden, NO filter, NO backdrop-filter, NO opacity < 1 */
+.boxPivot {
+  position: relative;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+  z-index: 5;
+}
+
+.baseGroup,
+.lidGroup {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+}
+
+/* Shared matte cardstock grain helper */
+.paperFace {
+  position: absolute;
+  box-sizing: border-box;
+  backface-visibility: visible;
+  -webkit-backface-visibility: visible;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)' opacity='0.06'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 120px 120px;
+  background-blend-mode: soft-light;
+}
+
+/* ============================================================
+   BASE: 5 Outer Matte Cardstock Walls + Hollow Interior Cavity
+   ============================================================ */
+.baseFront {
+  width: var(--box-w);
+  height: var(--box-h);
+  margin-left: calc(var(--box-w) / -2);
+  margin-top: calc(var(--box-h) / -2);
+  background-color: #2e254e;
+  border-top: 1px solid rgba(226, 218, 255, 0.22);
+  border-left: 1px solid rgba(255, 255, 255, 0.05);
+  border-right: 1px solid rgba(0, 0, 0, 0.16);
+  transform: translateZ(var(--hd));
+}
+
+.baseBack {
+  width: var(--box-w);
+  height: var(--box-h);
+  margin-left: calc(var(--box-w) / -2);
+  margin-top: calc(var(--box-h) / -2);
+  background-color: #1d1635;
+  border-top: 1px solid rgba(226, 218, 255, 0.12);
+  transform: rotateY(180deg) translateZ(var(--hd));
+}
+
+.baseRight {
+  width: var(--box-d);
+  height: var(--box-h);
+  margin-left: calc(var(--box-d) / -2);
+  margin-top: calc(var(--box-h) / -2);
+  background-color: #21193b;
+  border-top: 1px solid rgba(226, 218, 255, 0.14);
+  transform: rotateY(90deg) translateZ(var(--hw));
+}
+
+.baseLeft {
+  width: var(--box-d);
+  height: var(--box-h);
+  margin-left: calc(var(--box-d) / -2);
+  margin-top: calc(var(--box-h) / -2);
+  background-color: #362b5c;
+  border-top: 1px solid rgba(226, 218, 255, 0.26);
+  transform: rotateY(-90deg) translateZ(var(--hw));
+}
+
+.baseBottom {
+  width: var(--box-w);
+  height: var(--box-d);
+  margin-left: calc(var(--box-w) / -2);
+  margin-top: calc(var(--box-d) / -2);
+  background-color: #151029;
+  transform: rotateX(-90deg) translateZ(var(--hh));
+}
+
+/* Faint shadow seam beneath seated lid rim */
+.lidSeamBand {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 36px;
+  background: linear-gradient(180deg, rgba(6, 4, 18, 0.45) 0%, rgba(6, 4, 18, 0) 100%);
+  pointer-events: none;
+  transition: opacity 260ms ease;
+}
+
+.lidSeamHidden {
+  opacity: 0;
+}
+
+/* Dark Hollow Interior Floor + Inner Lining Walls (inset 1.5px from outer walls) */
+.innerFloor {
+  position: absolute;
+  width: calc(var(--box-w) - 3px);
+  height: calc(var(--box-d) - 3px);
+  margin-left: calc((var(--box-w) - 3px) / -2);
+  margin-top: calc((var(--box-d) - 3px) / -2);
+  background: radial-gradient(circle at 50% 50%, #191330 0%, #0e0a1c 80%);
+  transform: translateY(calc(var(--hh) - 3px)) rotateX(90deg);
+}
+
+.innerFront {
+  position: absolute;
+  width: calc(var(--box-w) - 3px);
+  height: calc(var(--box-h) - 2px);
+  margin-left: calc((var(--box-w) - 3px) / -2);
+  margin-top: calc((var(--box-h) - 2px) / -2);
+  background: linear-gradient(180deg, #1b1533 0%, #100c20 100%);
+  border-top: 1px solid rgba(226, 218, 255, 0.18);
+  transform: translateZ(calc(var(--hd) - 1.5px)) rotateY(180deg);
+}
+
+.innerBack {
+  position: absolute;
+  width: calc(var(--box-w) - 3px);
+  height: calc(var(--box-h) - 2px);
+  margin-left: calc((var(--box-w) - 3px) / -2);
+  margin-top: calc((var(--box-h) - 2px) / -2);
+  background: linear-gradient(180deg, #16112b 0%, #0d0a1a 100%);
+  border-top: 1px solid rgba(226, 218, 255, 0.14);
+  transform: translateZ(calc(-1 * var(--hd) + 1.5px));
+}
+
+.innerLeft {
+  position: absolute;
+  width: calc(var(--box-d) - 3px);
+  height: calc(var(--box-h) - 2px);
+  margin-left: calc((var(--box-d) - 3px) / -2);
+  margin-top: calc((var(--box-h) - 2px) / -2);
+  background: linear-gradient(180deg, #191330 0%, #0f0b1e 100%);
+  border-top: 1px solid rgba(226, 218, 255, 0.18);
+  transform: translateX(calc(-1 * var(--hw) + 1.5px)) rotateY(90deg);
+}
+
+.innerRight {
+  position: absolute;
+  width: calc(var(--box-d) - 3px);
+  height: calc(var(--box-h) - 2px);
+  margin-left: calc((var(--box-d) - 3px) / -2);
+  margin-top: calc((var(--box-h) - 2px) / -2);
+  background: linear-gradient(180deg, #140f27 0%, #0c0918 100%);
+  border-top: 1px solid rgba(226, 218, 255, 0.14);
+  transform: translateX(calc(var(--hw) - 1.5px)) rotateY(-90deg);
+}
+
+/* Base-wrapped matte blush-lavender sleeve strip (front & back align cleanly with lid sleeve) */
+.sleeveBaseFront {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: var(--band-w);
+  margin-left: calc(var(--band-w) / -2);
+  background-color: #c2b8ec;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100' height='100' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+  background-blend-mode: soft-light;
+  transform: translateZ(0.6px);
+  border-left: 1px solid rgba(255, 255, 255, 0.18);
+  border-right: 1px solid rgba(30, 22, 58, 0.18);
+}
+
+.sleeveBaseBack {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: var(--band-w);
+  margin-left: calc(var(--band-w) / -2);
+  background-color: #a69bd4;
+  transform: translateZ(0.6px);
+}
+
+/* ============================================================
+   SEPARATE LIFTABLE LID (wider/deeper by 8px, 34px skirt)
+   ============================================================ */
+.lidTop {
+  width: var(--lid-w);
+  height: var(--lid-d);
+  margin-left: calc(var(--lid-w) / -2);
+  margin-top: calc(var(--lid-d) / -2);
+  background-color: #3e3267;
+  border: 1px solid rgba(235, 230, 255, 0.16);
+  transform: translateY(calc(-1 * var(--hh) - 4px)) rotateX(90deg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Crisp subtle blind-debossed "2027" beside the sleeve band on lid top */
+.debossedYear {
+  position: absolute;
+  left: 24px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: var(--font-display, 'Newsreader', Georgia, serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 20px;
+  letter-spacing: 0.02em;
+  color: rgba(24, 18, 46, 0.56);
+  text-shadow:
+    0 1px 0 rgba(232, 226, 255, 0.16),
+    0 -1px 1px rgba(10, 7, 22, 0.45);
+  pointer-events: none;
+  user-select: none;
+}
+
+.lidFront {
+  width: var(--lid-w);
+  height: var(--lid-h);
+  margin-left: calc(var(--lid-w) / -2);
+  margin-top: calc(var(--lid-h) / -2);
+  background-color: #332856;
+  border-top: 1px solid rgba(235, 230, 255, 0.22);
+  border-bottom: 1px solid rgba(10, 7, 24, 0.36);
+  transform: translateY(calc(-1 * var(--hh) - 4px + var(--lhh))) translateZ(var(--lhd));
+  /* Subtle semicircular thumb-notch cutout along bottom edge */
+  -webkit-mask-image: radial-gradient(circle at 50% 100%, transparent 0, transparent 9px, #000 9.5px);
+  mask-image: radial-gradient(circle at 50% 100%, transparent 0, transparent 9px, #000 9.5px);
+}
+
+.lidBack {
+  width: var(--lid-w);
+  height: var(--lid-h);
+  margin-left: calc(var(--lid-w) / -2);
+  margin-top: calc(var(--lid-h) / -2);
+  background-color: #1f1838;
+  border-top: 1px solid rgba(235, 230, 255, 0.12);
+  transform: translateY(calc(-1 * var(--hh) - 4px + var(--lhh))) rotateY(180deg) translateZ(var(--lhd));
+  -webkit-mask-image: radial-gradient(circle at 50% 100%, transparent 0, transparent 9px, #000 9.5px);
+  mask-image: radial-gradient(circle at 50% 100%, transparent 0, transparent 9px, #000 9.5px);
+}
+
+.lidRight {
+  width: var(--lid-d);
+  height: var(--lid-h);
+  margin-left: calc(var(--lid-d) / -2);
+  margin-top: calc(var(--lid-h) / -2);
+  background-color: #241c40;
+  border-top: 1px solid rgba(235, 230, 255, 0.14);
+  border-bottom: 1px solid rgba(10, 7, 24, 0.38);
+  transform: translateY(calc(-1 * var(--hh) - 4px + var(--lhh))) rotateY(90deg) translateZ(var(--lhw));
+}
+
+.lidLeft {
+  width: var(--lid-d);
+  height: var(--lid-h);
+  margin-left: calc(var(--lid-d) / -2);
+  margin-top: calc(var(--lid-h) / -2);
+  background-color: #3b2f63;
+  border-top: 1px solid rgba(235, 230, 255, 0.26);
+  border-bottom: 1px solid rgba(10, 7, 24, 0.28);
+  transform: translateY(calc(-1 * var(--hh) - 4px + var(--lhh))) rotateY(-90deg) translateZ(var(--lhw));
+}
+
+/* Aligned matte blush-lavender sleeve strip across lid top, front skirt, back skirt */
+.sleeveLidTop {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: var(--band-w);
+  margin-left: calc(var(--band-w) / -2);
+  background-color: #cbc2f2;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100' height='100' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+  background-blend-mode: soft-light;
+  border-left: 1px solid rgba(255, 255, 255, 0.28);
+  border-right: 1px solid rgba(30, 22, 58, 0.16);
+  transform: translateZ(0.6px);
+}
+
+.sleeveLidFront {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: var(--band-w);
+  margin-left: calc(var(--band-w) / -2);
+  background-color: #c2b8ec;
+  border-left: 1px solid rgba(255, 255, 255, 0.22);
+  border-right: 1px solid rgba(30, 22, 58, 0.18);
+  transform: translateZ(0.6px);
+}
+
+.sleeveLidBack {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: var(--band-w);
+  margin-left: calc(var(--band-w) / -2);
+  background-color: #a397d1;
+  transform: translateZ(0.6px);
+}
+
+/* Pastel paper confetti flecks */
+.fleckLayer {
+  position: absolute;
+  left: 50%;
+  top: 40%;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  z-index: 20;
+}
+
+.fleck {
+  position: absolute;
+  border-radius: 1.5px;
+  pointer-events: none;
+}
+
+/* Mobile-first scaling for ~390px screens */
+@media (max-width: 420px) {
+  .cameraRig {
+    --box-w: 152px;
+    --box-d: 152px;
+    --box-h: 94px;
+    --lid-h: 30px;
+    --band-w: 26px;
+    width: 248px;
+    height: 232px;
+  }
+
+  .shadowPlane {
+    width: 192px;
+    height: 98px;
+    margin-left: -96px;
+    margin-top: 18px;
+  }
+
+  .debossedYear {
+    left: 16px;
+    font-size: 17px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lidSeamBand {
+    transition: none;
+  }
+}

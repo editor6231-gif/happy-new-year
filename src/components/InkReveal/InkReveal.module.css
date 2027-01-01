@@ -1,0 +1,122 @@
+.inkWrap {
+  position: relative;
+  display: inline-block;
+  /* Mandatory generous padding + negative margin so script swashes, loops, & descenders never clip */
+  padding: 0.32em 0.42em;
+  margin: -0.32em -0.42em;
+  overflow: visible;
+  will-change: transform, opacity;
+}
+
+.inkText {
+  display: inline-block;
+  padding: 0.08em 0.14em;
+  margin: -0.08em -0.14em;
+}
+
+/* Feathered diagonal CSS mask sweep (soft calligraphy ink edge, NOT a sharp box wipe) */
+.inkMasked {
+  -webkit-mask-image: linear-gradient(
+    108deg,
+    #000 38%,
+    rgba(0, 0, 0, 0.45) 48%,
+    transparent 58%
+  );
+  mask-image: linear-gradient(
+    108deg,
+    #000 38%,
+    rgba(0, 0, 0, 0.45) 48%,
+    transparent 58%
+  );
+  -webkit-mask-size: 320% 100%;
+  mask-size: 320% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: 100% 0;
+  mask-position: 100% 0;
+  animation-name: inkMaskSweep;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  animation-fill-mode: forwards;
+}
+
+@keyframes inkMaskSweep {
+  0% {
+    -webkit-mask-position: 100% 0;
+    mask-position: 100% 0;
+  }
+  100% {
+    -webkit-mask-position: 0% 0;
+    mask-position: 0% 0;
+  }
+}
+
+/* Optional satin light sheen pass gliding over embossed ink */
+.sheenOverlay {
+  position: absolute;
+  inset: 0;
+  padding: 0.32em 0.42em;
+  display: inline-block;
+  pointer-events: none;
+  user-select: none;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  background-image: linear-gradient(
+    112deg,
+    rgba(255, 255, 255, 0) 32%,
+    rgba(255, 255, 255, 0.56) 50%,
+    rgba(255, 255, 255, 0) 68%
+  );
+  background-size: 260% 100%;
+  background-position: 130% 0;
+  background-repeat: no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  opacity: 0;
+  animation-name: satinInkSheen;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  animation-fill-mode: forwards;
+}
+
+@keyframes satinInkSheen {
+  0% {
+    background-position: 130% 0;
+    opacity: 0;
+  }
+  18% {
+    opacity: 1;
+  }
+  82% {
+    opacity: 0.92;
+  }
+  100% {
+    background-position: -35% 0;
+    opacity: 0;
+  }
+}
+
+/* Graceful fallback when CSS masks aren't supported */
+@supports not ((mask-image: linear-gradient(#000, transparent)) or (-webkit-mask-image: linear-gradient(#000, transparent))) {
+  .inkMasked {
+    animation-name: inkFallbackFade;
+  }
+}
+
+@keyframes inkFallbackFade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .inkMasked {
+    -webkit-mask-image: none;
+    mask-image: none;
+    animation: none;
+  }
+  .sheenOverlay {
+    display: none;
+  }
+}
