@@ -12,12 +12,13 @@ import styles from './GiftEnvelopeExperience.module.css';
 /**
  * Personal letter for Divya (Scene 5 cotton stationery sheet).
  */
-const PERSONAL_LETTER_TEXT = `Happyyy New Yearrr divyaaa !
-Honestly, 2026 mein tujhse milna was unexpected, but definitely one of the best things that happened! Kab socha tha ki itni achhi friendship ho jayegi 😂 You're genuinely one of the best people I've met this year!
+const PERSONAL_LETTER_TEXT = `Happyyy New Yearrr Divyaaa!! 🥳😂
 
-Bas 2027 mein bhi aisi hi rehna, aur haan Instagram pe reels scroll karne ke alawa bhi thoda life jee lena 😭😂
+Honestly, 2026 mein tujhse milna was so unexpected, but definitely one of the best things that happened! Kab socha tha ki itni achhi friendship ho jayegi 😂 You're genuinely one of the best people I've met this year!
 
-Baaki, hope tera ye saal mast jaaye, saare plans successful ho aur bahut saari memories bane!
+Bas 2027 mein bhi aisi hi rehna, aur haan yaar, Instagram aur reels se thoda break liya kar, har waqt scroll karna zaroori nahi hai 😭😂
+
+Baaki, hope tera ye saal ekdum mast jaaye, saare plans successful ho aur dher saari achhi memories bane!
 
 And yes, 2027 mein bhi friends hain hum, friendship ka subscription renew ho chuka hai, no cancellation allowed 😂🤝
 
