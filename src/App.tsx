@@ -24,10 +24,12 @@ export function App() {
     sceneIndex,
     direction,
     isTransitioning,
+    sessionResetKey,
     goToScene,
     syncSceneIndex,
     goNext,
     goBack,
+    resetToStart,
   } = useSceneNavigation();
 
   const [revealedCards, setRevealedCards] = useState<Record<WishKey, boolean>>(() => ({
@@ -64,6 +66,24 @@ export function App() {
     },
     [isEnded],
   );
+
+  // Handle mobile Safari / Chrome / WhatsApp / Instagram bfcache restoration:
+  // If an old frozen tab is reopened via pageshow (event.persisted === true),
+  // reset cleanly back to Scene 1 (01 / 06) and replay entrance from frame 0.
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const handlePageShow = (event: PageTransitionEvent) => {
+      if (!event.persisted) return;
+      clearToast();
+      setIsEnded(false);
+      setRevealedCards({ ...INITIAL_WISH_STATE });
+      prevSceneGroupRef.current = '';
+      resetToStart();
+    };
+
+    window.addEventListener('pageshow', handlePageShow);
+    return () => window.removeEventListener('pageshow', handlePageShow);
+  }, [clearToast, resetToStart]);
 
   // Clean up toast timer on unmount
   useEffect(() => {
@@ -159,10 +179,10 @@ export function App() {
   const isIntro = activeScene.id === 'welcome' || activeScene.id === 'fresh-beginning';
   const isGiftOrNote = activeScene.id === 'gift' || activeScene.id === 'personal-note';
   const transitionKey = isIntro
-    ? 'intro'
+    ? `intro-${sessionResetKey}`
     : isGiftOrNote
-      ? 'gift-letter'
-      : activeScene.id;
+      ? `gift-letter-${sessionResetKey}`
+      : `${activeScene.id}-${sessionResetKey}`;
 
   return (
     <MotionConfig reducedMotion="user">
